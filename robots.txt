@@ -3,4 +3,4 @@ Disallow:
 Disallow: /partials
 Disallow: /template.html
 
-Sitemap: http://ubezpieczenia-kolbuszowa.pl/sitemap.xml
+Sitemap: https://ubezpieczenia-kolbuszowa.pl/sitemap.xml
