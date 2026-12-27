@@ -1,11 +1,9 @@
 {% extends "base.twig" %}
-{% set pageName = 'Ubezpieczenia Zdrowia i Życia – Agencja Ubezpieczeniowa Kazimierz Pierzchała – Kolbuszowa' %}
-{% set pageDescription = "Ubezpieczenia zdrowia i życia. Przedstawiamy oferty towarzystw: Ergo Hestia, Warta, HDI, Compensa, Allianz, Generali" %}
-{% set fbUrl = pageUrl ~ "/ubezpieczenia-zdrowia-zycia" %}
-{% set fbImage = assetsUrl ~ "/" ~ assetPath('images/zycie_1200x630.jpg') %}
+{% set pageName = "Ubezpieczenia na życie i zdrowotne – Kolbuszowa" %}
+{% set pageDescription = "Szukasz polisy na życie, ubezpieczenia zdrowotnego lub NNW w Kolbuszowej? Porównaj zakres ochrony indywidualnej i grupowej z Kazimierzem Pierzchałą." %}
+{% set pagePath = "/ubezpieczenia-zdrowia-zycia" %}
+{% set fbImage = assetPath('images/zycie_1200x630.jpg') %}
 {% set fbType = "article" %}
-{% set fbTitle = pageName %}
-{% set fbDescription = pageDescription %}
 
 {% block content %}
   <article class="article-default container">
@@ -19,12 +17,10 @@
         <div class="colorbar__item u-bg-red u-hide@medium"></div>
       </aside>
       <div class="two-col__column">
-        <h1 class="heading heading--lg">Ubezpieczenia zdrowotne i na życie</h1>
+        <h1 class="heading heading--lg">Ubezpieczenia na życie i zdrowotne</h1>
         {% include "partials/dots.twig" %}
         <div class="entry-content">
-          <p>
-            Ubezpieczenia, których przedmiotem jest życie i zdrowie ubezpieczonego. Oferujemy:
-          </p>
+          <p>Chcesz zabezpieczyć bliskich czy zależy Ci na dostępie do lekarzy? Porozmawiajmy o tym, czego oczekujesz od polisy. Jeśli masz już ubezpieczenie grupowe w pracy, możemy zacząć od sprawdzenia, co obejmuje.</p>
 
           <ul>
             <li>OC w życiu prywatnym</li>
@@ -33,6 +29,8 @@
             <li>Ubezpieczenia na życie</li>
             <li>Ubezpieczenia grupowe</li>
           </ul>
+
+          {% include 'partials/office-contact.twig' %}
 
           <a href="/">
             <small>&#10094; &nbsp;

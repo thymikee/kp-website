@@ -1,9 +1,7 @@
 /* global google */
 import styles from './map-styles';
-import { places, bp } from './constants';
-import { applyPassive, requestIdleCallback } from './utils';
-import { forEach } from 'iterall';
-import smoothScroll from 'smooth-scroll';
+import { office, bp } from './constants';
+import { requestIdleCallback } from './utils';
 
 class GoogleMap {
   constructor() {
@@ -11,15 +9,13 @@ class GoogleMap {
 
     if (!this.mapElement) { return; }
 
-    this.scrollListener = this.scrollListener.bind(this);
-    this.center = { lat: 50.0171531, lng: 21.997 };
     this.scheduleMapLoading();
   }
 
   initGoogleMap() {
     this.map = new google.maps.Map(this.mapElement, {
       zoom: 15,
-      center: this.center,
+      center: office.position,
       scrollwheel: false,
       draggable: window.innerWidth >= bp.large,
       mapTypeControl: false,
@@ -27,82 +23,43 @@ class GoogleMap {
       styles,
     });
 
-    this.initMarkers();
+    this.initMarker();
     this.handleMapEvents();
-    this.setupPlaces();
   }
 
-  initMarkers() {
+  initMarker() {
     const icon = {
       url: this.mapElement.getAttribute('data-marker'),
       scaledSize: new google.maps.Size(21, 32),
     };
 
-    Object.keys(places).forEach(key => {
-      new google.maps.Marker({
-        position: places[key].position,
-        title: places[key].title,
-        map: this.map,
-        icon,
-      });
-    });
-  }
-
-  setupPlaces() {
-    const placesTriggers = document.querySelectorAll('.js-places-trigger');
-
-    const handlePlaceClick = element => {
-      const placeId = element.getAttribute('data-places-id');
-      const scrollOffset = window.innerWidth <= bp.medium ? 100 : 200;
-      this.center = places[placeId].position;
-      this.map.setCenter(this.center);
-
-      smoothScroll.animateScroll('#places-map', null, {
-        offset: scrollOffset, updateURL: false
-      });
-    };
-
-    forEach(placesTriggers, place => {
-      place.addEventListener('click', handlePlaceClick.bind(this, place), false);
+    new google.maps.Marker({
+      position: office.position,
+      title: office.title,
+      map: this.map,
+      icon,
     });
   }
 
   scheduleMapLoading() {
-    this.handleResize();
-
-    window.addEventListener('scroll', this.scrollListener, applyPassive());
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        this.loadMapScript();
+      }
+    }, { rootMargin: '400px' });
+    observer.observe(this.mapElement);
   }
 
   handleMapEvents() {
     google.maps.event.addDomListener(window, 'resize', () => {
-      this.map.setCenter(this.center);
+      this.map.setCenter(office.position);
       this.map.setOptions({ draggable: window.innerWidth >= bp.large })
     });
 
     google.maps.event.addDomListener(window, 'click', () => {
       this.map.setOptions({ draggable: true });
     });
-  }
-
-  handleResize() {
-    const mapTrigger = document.querySelector('.places__list');
-    this.mapTriggerOffsetTop = mapTrigger.offsetTop;
-    this.windowHeight = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      this.mapTriggerOffsetTop = mapTrigger.offsetTop;
-      this.windowHeight = window.innerHeight;
-    });
-  }
-
-  scrollListener() {
-    const documentScrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-
-    if (this.windowHeight + documentScrollTop > this.mapTriggerOffsetTop) {
-      window.removeEventListener('scroll', this.scrollListener);
-
-      this.loadMapScript();
-    }
   }
 
   loadMapScript() {

@@ -1,11 +1,9 @@
 {% extends "base.twig" %}
-{% set pageName = 'Ubezpieczenia dla firm – Agencja Ubezpieczeniowa Kazimierz Pierzchała – Kolbuszowa' %}
-{% set pageDescription = "Ubezpieczenia dla firm i biznesu. Przedstawiamy oferty towarzystw: Ergo Hestia, Warta, HDI, Compensa, Allianz, Generali" %}
-{% set fbUrl = pageUrl ~ "/ubezpieczenia-dla-firm" %}
-{% set fbImage = assetsUrl ~ "/" ~ assetPath('images/biznes_1200x630.jpg') %}
+{% set pageName = "Ubezpieczenia dla firm – Kolbuszowa i okolice" %}
+{% set pageDescription = "Prowadzisz firmę w Kolbuszowej lub okolicy? Porównaj oferty OC działalności, ubezpieczenia lokalu, maszyn, sprzętu i samochodów firmowych." %}
+{% set pagePath = "/ubezpieczenia-dla-firm" %}
+{% set fbImage = assetPath('images/biznes_1200x630.jpg') %}
 {% set fbType = "article" %}
-{% set fbTitle = pageName %}
-{% set fbDescription = pageDescription %}
 
 {% block content %}
   <article class="article-default container">
@@ -19,12 +17,10 @@
         <div class="colorbar__item u-bg-blue u-hide@medium"></div>
       </aside>
       <div class="two-col__column">
-        <h1 class="heading heading--lg">Ubezpieczenia Dla Firm</h1>
+        <h1 class="heading heading--lg">Ubezpieczenia dla firm</h1>
         {% include "partials/dots.twig" %}
         <div class="entry-content">
-          <p>
-            Rozwiązanie dla wszystkich myślących poważnie o swoim biznesie. Idealne dla małych i średnich firm. Kompleksowa ochrona przedsiębiorców i pracowników przed niespodziewanymi zdarzeniami. Oferujemy m.in:
-          </p>
+          <p>Prowadzisz sklep, warsztat lub firmę transportową? Opowiedz, jakie usługi świadczysz i z jakiego sprzętu korzystasz. Sprawdzimy, jaki zakres OC pasuje do Twojej działalności i które składniki majątku firmy chcesz ubezpieczyć.</p>
 
           <ul>
             <li>OC z tytułu prowadzenia działalności gospodarczej</li>
@@ -39,6 +35,8 @@
             <li>Ubezpieczenia towarów w transporcie krajowym i zagranicznym (cargo)</li>
             <li>Ubezpieczenia pakietowe</li>
           </ul>
+
+          {% include 'partials/office-contact.twig' %}
 
           <a href="/">
             <small>&#10094; &nbsp;

@@ -1,11 +1,9 @@
 {% extends "base.twig" %}
-{% set pageName = 'Ubezpieczenia Domu i Mieszkania – Agencja Ubezpieczeniowa Kazimierz Pierzchała – Kolbuszowa' %}
-{% set pageDescription = "Ubezpieczenia domu, mieszkania, budynków, mienia. Przedstawiamy oferty towarzystw: Ergo Hestia, Warta, HDI, Compensa, Allianz, Generali" %}
-{% set fbUrl = pageUrl ~ "/ubezpieczenia-domu-mieszkania" %}
-{% set fbImage = assetsUrl ~ "/" ~ assetPath('images/dom_1200x630.jpg') %}
+{% set pageName = "Ubezpieczenie domu i mieszkania – Kolbuszowa" %}
+{% set pageDescription = "Ubezpiecz dom, mieszkanie lub dom w budowie w Kolbuszowej i okolicach. Porównaj oferty ochrony budynku, stałych elementów i wyposażenia." %}
+{% set pagePath = "/ubezpieczenia-domu-mieszkania" %}
+{% set fbImage = assetPath('images/dom_1200x630.jpg') %}
 {% set fbType = "article" %}
-{% set fbTitle = pageName %}
-{% set fbDescription = pageDescription %}
 
 {% block content %}
   <article class="article-default container">
@@ -19,12 +17,10 @@
         <div class="colorbar__item u-bg-navy u-hide@medium"></div>
       </aside>
       <div class="two-col__column">
-        <h1 class="heading heading--lg">Ubezpieczenia domu / mieszkania</h1>
+        <h1 class="heading heading--lg">Ubezpieczenie domu i mieszkania</h1>
         {% include "partials/dots.twig" %}
         <div class="entry-content">
-          <p>
-            Ubezpieczenia majątkowe mienia chronią interes ubezpieczeniowy związany z dobrami materialnymi i prawami albo zobowiązaniami majątkowymi. Oferujemy:
-          </p>
+          <p>Czy polisa obejmuje też meble i sprzęt domowy? To zależy od wybranego zakresu. Przygotuj metraż domu lub mieszkania i oszacuj wartość wyposażenia. Sprawdzimy, jaką ochronę możesz wybrać na wypadek pożaru, przepięcia lub kradzieży.</p>
 
           <ul>
             <li>Ubezpieczenia domów i mieszkań</li>
@@ -36,6 +32,8 @@
             <li>Ubezpieczenia szyb od stłuczenia</li>
             <li>Ubezpieczenia domków letniskowych</li>
           </ul>
+
+          {% include 'partials/office-contact.twig' %}
 
           <a href="/">
             <small>&#10094; &nbsp;

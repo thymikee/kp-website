@@ -1,11 +1,9 @@
 {% extends "base.twig" %}
-{% set pageName = 'Ubezpieczenia Samochodu – Agencja Ubezpieczeniowa Kazimierz Pierzchała – Kolbuszowa' %}
-{% set pageDescription = "Ubezpieczenia AC, OC, NNW, Assistance, dla firm, cargo. Przedstawiamy oferty towarzystw: Ergo Hestia, Warta, HDI, Compensa, Allianz, Generali" %}
-{% set fbUrl = pageUrl ~ "/ubezpieczenia-samochodu" %}
-{% set fbImage = assetsUrl ~ "/" ~ assetPath('images/samochod_1200x630.jpg') %}
+{% set pageName = "OC i AC samochodu w Kolbuszowej – Kazimierz Pierzchała" %}
+{% set pageDescription = "Porównaj oferty OC, autocasco, NNW i assistance w Kolbuszowej. Sprawdź, jak różnią się warunki naprawy auta i limity holowania." %}
+{% set pagePath = "/ubezpieczenia-samochodu" %}
+{% set fbImage = assetPath('images/samochod_1200x630.jpg') %}
 {% set fbType = "article" %}
-{% set fbTitle = pageName %}
-{% set fbDescription = pageDescription %}
 
 {% block content %}
   <article class="article-default container">
@@ -19,23 +17,22 @@
         <div class="colorbar__item u-bg-red u-hide@medium"></div>
       </aside>
       <div class="two-col__column">
-        <h1 class="heading heading--lg">Ubezpieczenia samochodu</h1>
+        <h1 class="heading heading--lg">Ubezpieczenie samochodu – OC i AC</h1>
         {% include "partials/dots.twig" %}
         <div class="entry-content">
-          <p>
-            Ubezpieczenia majątkowe komunikacyjne obejmują ochronę ryzyk osób podróżujących pojazdami mechanicznymi.
-            Oferujemy obowiązkowe ubezpieczenia OC i dobrowolne ubezpieczenia (np. autocasco):
-          </p>
+          <p>Kończy Ci się OC? Przygotuj dowód rejestracyjny i obecną polisę. Porównam składki, a jeśli szukasz też autocasco, sprawdzimy, jak ubezpieczyciel rozliczy naprawę auta. Przy assistance warto porównać limity holowania.</p>
 
           <ul>
-            <li>OC (Odpowiedzialności Cywilnej)</li>
-            <li>AC (autocasco) </li>
-            <li>NNW (Następstwa Nieszczęśliwych Wypadków)</li>
+            <li>OC (odpowiedzialność cywilna)</li>
+            <li>AC (autocasco)</li>
+            <li>NNW (następstwa nieszczęśliwych wypadków)</li>
             <li>Assistance (holowanie)</li>
             <li>Ubezpieczenia komunikacyjne dla firm</li>
             <li>OC przewoźnika i spedytora w kraju i za granicą</li>
-            <li>Towarów przewożonych w ruchu krajowym i zagranicznym (cargo)</li>
+            <li>Ubezpieczenie towarów przewożonych w ruchu krajowym i zagranicznym (cargo)</li>
           </ul>
+
+          {% include 'partials/office-contact.twig' %}
 
           <a href="/">
             <small>&#10094; &nbsp;

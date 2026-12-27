@@ -1,63 +1,28 @@
 <section class="places" id="placowki">
-  <div class="container">
-    <h2 class="heading heading--lg heading--section">Placówki</h2>
-
-    <ul class="places__list">
-      <li class="places__list__item">
-        <div class="bureau">
-          <h3 class="bureau__title heading heading--md"><span class="u-color-red">1. </span>Kolbuszowa</h3>
-          <div class="bureau__image bureau__image--red js-places-trigger" data-places-id="kolbuszowa">
-            <img
-              src="{{assetsUrl}}/{{ assetPath('images/kolbuszowa.jpg') }}"
-              srcset="{{assetsUrl}}/{{ assetPath('images/kolbuszowa@2x.jpg') }} 2x"
-              alt="Biuro Kolbuszowa – Kazimierz Pierzchała" />
-            <span class="bureau__image__overlay">Zobacz na mapie</span>
-          </div>
-          <ul class="icon-list">
-            <li class="icon-list__item">
-              {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'location' } %}
-              <div class="icon-list__item__inner u-simple-link js-places-trigger" data-places-id="kolbuszowa">
-                ul. Ruczki 10 / 7
-                <span class="u-block">36-100 Kolbuszowa</span>
-              </div>
-            </li>
-            <li class="icon-list__item">
-              {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'telephone' } %}
-              <div class="icon-list__item__inner">
-                <a class="u-simple-link" href="tel:172275135">17 22 75 135</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </li>
-      <li class="places__list__item">
-        <h3 class="bureau__title heading heading--md"><span class="u-color-red">2. </span>Rzeszów</h3>
-        <div class="bureau">
-          <div class="bureau__image bureau__image--blue js-places-trigger" data-places-id="rzeszow_graniczna">
-            <img
-              src="{{assetsUrl}}/{{ assetPath('images/rzeszow1.jpg') }}"
-              srcset="{{assetsUrl}}/{{ assetPath('images/rzeszow1@2x.jpg') }} 2x"
-              alt="Biuro Rzeszów Graniczna – Kazimierz Pierzchała" />
-            <span class="bureau__image__overlay">Zobacz na mapie</span>
-          </div>
-          <ul class="icon-list">
-            <li class="icon-list__item">
-              {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'location' } %}
-              <div class="icon-list__item__inner u-simple-link js-places-trigger" data-places-id="rzeszow_graniczna">
-                ul. Graniczna 4b LU-8
-                <span class="u-block">35-326 Rzeszów</span>
-              </div>
-            </li>
-            <li class="icon-list__item">
-              {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'telephone' } %}
-              <div class="icon-list__item__inner">
-                <a class="u-simple-link" href="tel:172306404">17 23 06 404</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </li>
-    </ul>
+  <div class="container bureau">
+    <a class="bureau__image bureau__image--red" href="#places-map">
+      <img
+        src="{{assetsUrl}}/{{ assetPath('images/kolbuszowa.jpg') }}"
+        srcset="{{assetsUrl}}/{{ assetPath('images/kolbuszowa@2x.jpg') }} 2x"
+        alt="Biuro Kazimierza Pierzchały przy ul. Ruczki 10 w Kolbuszowej" />
+      <span class="bureau__image__overlay">Zobacz na mapie</span>
+    </a>
+    <div>
+      <h2 class="heading heading--lg">Biuro ubezpieczeń w Kolbuszowej</h2>
+      <ul class="icon-list">
+        <li class="icon-list__item">
+          {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'location' } %}
+          <a class="icon-list__item__inner" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.246927,21.7802773">
+            ul. Ruczki 10/7, 36-100 Kolbuszowa
+            <span class="u-block u-color-blue">Wyznacz trasę</span>
+          </a>
+        </li>
+        <li class="icon-list__item">
+          {% include 'svg-icon.twig' with { class: 'icon-list__item__icon u-color-red', name: 'telephone' } %}
+          <a class="icon-list__item__inner" href="tel:+48172275135">17 227 51 35</a>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 

@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "serve -l tcp://127.0.0.1:4173 ../dist"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "normalize-scss": "^5.0.4",
+    "sass": "^1.89.2",
+    "serve": "^14.2.8",
+    "twig": "^3.0.0"
+  }
+}

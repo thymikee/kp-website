@@ -22,27 +22,35 @@
 
 <script type="application/ld+json">
 {
-  "@context": "http://www.schema.org",
+  "@context": "https://schema.org",
   "@type": "InsuranceAgency",
   "name": "Agencja Ubezpieczeniowa Kazimierz Pierzchała",
-  "url": "http://ubezpieczenia-kolbuszowa.pl",
-  "logo": "{{assetsUrl}}/{{ assetPath('images/logo.svg') }}",
-  "image": "{{assetsUrl}}/{{ assetPath('images/logo.svg') }}",
-  "description": "Pośrednictwo Ubezpieczeniowe Kazimierz Pierzchała, oddziały w Kolbuszowej i w Rzeszowie. Ubezpieczenia domu / mieszkania, samochodowe, podróży, zdrowia i życia, biznesu Ergo Hestia, Warta, HDI, Compensa Allianz",
+  "@id": "{{pageUrl}}/#agencja",
+  "url": "{{pageUrl}}/",
+  "telephone": "+48172275135",
+  "email": "kazpie0925@gmail.com",
+  "areaServed": [
+    { "@type": "City", "name": "Kolbuszowa" },
+    { "@type": "City", "name": "Rzeszów" },
+    { "@type": "AdministrativeArea", "name": "województwo podkarpackie" }
+  ],
+  "logo": "{{pageUrl}}{{assetsUrl}}/{{ assetPath('images/logo.svg') }}",
+  "image": "{{pageUrl}}{{assetsUrl}}/{{ assetPath('images/kolbuszowa@2x.jpg') }}",
+  "description": "Agencja ubezpieczeniowa w Kolbuszowej. Ubezpieczenia samochodu, domu i mieszkania, podróży, zdrowia i życia oraz ubezpieczenia dla firm.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "ul. Ruczki 10 / 7",
+    "streetAddress": "ul. Ruczki 10/7",
     "addressLocality": "Kolbuszowa",
     "addressRegion": "Podkarpackie",
     "postalCode": "36-100",
-    "addressCountry": "Poland"
+    "addressCountry": "PL"
   },
   "geo": {
     "@type": "GeoCoordinates",
     "latitude": "50.246927",
     "longitude": "21.7802773"
   },
-  "openingHours": "Mo, Tu, We, Th, Fr 08:00-17:00",
+  "openingHours": "Mo-Fr 08:00-17:00",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "sales",

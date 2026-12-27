@@ -1,24 +1,12 @@
-.bureau {
-  .icon-list {
-    margin-left: 2rem;
-
-    @include bp-medium {
-      margin-left: 4rem;
-    }
-  }
-}
-
-.bureau__title {
-  text-align: center;
-}
-
 .bureau__image {
+  display: block;
   position: relative;
   overflow: hidden;
   margin: 1.5rem 0;
   cursor: pointer;
 
   @include bp-medium {
+    width: 37%;
     margin: 4rem 0;
   }
 
@@ -53,14 +41,6 @@
 
   &--red {
     background: $color-red;
-  }
-
-  &--blue {
-    background: $color-blue;
-  }
-
-  &--navy {
-    background: $color-navy;
   }
 
   > img {

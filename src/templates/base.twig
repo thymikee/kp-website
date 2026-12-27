@@ -1,19 +1,17 @@
-{% set pageUrl = 'http://ubezpieczenia-kolbuszowa.pl' %}
-{% if __DEV__ == true %}
-  {% set assetsUrl = 'assets' %}
-{% else %}
-  {% set assetsUrl = 'https://cdn.rawgit.com/thymikee/kp-website/gh-pages/assets' %}
-{% endif %}
+{% set pageUrl = 'https://ubezpieczenia-kolbuszowa.pl' %}
+{% set assetsUrl = '/assets' %}
 <!DOCTYPE html>
 <html class="no-js" lang="pl-PL" prefix="og: http://ogp.me/ns#">
 <head>
   <meta charset="utf-8" >
   <meta name="description" content="{{pageDescription}}" >
-  <meta property="og:url" content="{{fbUrl}}" />
+  <link rel="canonical" href="{{pageUrl}}{{pagePath}}" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:url" content="{{pageUrl}}{{pagePath}}" />
   <meta property="og:type" content="{{fbType}}" />
-  <meta property="og:title" content="{{fbTitle}}" />
-  <meta property="og:description" content="{{fbDescription}}" />
-  <meta property="og:image" content="{{fbImage}}" />
+  <meta property="og:title" content="{{pageName}}" />
+  <meta property="og:description" content="{{pageDescription}}" />
+  <meta property="og:image" content="{{pageUrl}}{{assetsUrl}}/{{fbImage}}" />
   <title>{{ pageName }}</title>
   <link rel="stylesheet" property="stylesheet" href="styles/{{ assetPath('main.css') }}" type="text/css" media="screen">
   <link rel="icon" type="image/png" href="{{assetsUrl}}/{{ assetPath('images/favicon.png') }}" >

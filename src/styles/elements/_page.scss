@@ -13,3 +13,9 @@ body {
   line-height: $line-height;
   letter-spacing: 0.25px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
