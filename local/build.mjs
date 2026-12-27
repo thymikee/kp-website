@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import * as sass from 'sass';
@@ -24,7 +25,14 @@ const { css } = sass.compileString(styles, {
 writeFileSync(output + '/styles/main.css', css);
 await build({ absWorkingDir: process.cwd(), entryPoints: ['src/scripts/app.js'], bundle: true, minify: production, outfile: output + '/scripts/bundle.js' });
 
-Twig.extendFunction('assetPath', path => path);
+const versions = new Map();
+if (production) {
+  for (const file of ['scripts/bundle.js', 'styles/main.css']) {
+    const hash = createHash('sha256').update(readFileSync(output + '/' + file)).digest('hex');
+    versions.set(file.split('/')[1], hash.slice(0, 12));
+  }
+}
+Twig.extendFunction('assetPath', path => versions.has(path) ? path + '?v=' + versions.get(path) : path);
 for (const name of readdirSync('src/templates')) {
   if (!/^(index|ubezpieczenia-.*)\.twig$/.test(name)) continue;
   const page = Twig.twig({ path: 'src/templates/' + name, async: false, rethrow: true });
